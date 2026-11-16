@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import { LanguageProvider } from "./language";
 import { SmoothScroll } from "./smooth-scroll";
+import { SiteHeader } from "./site-header";
+import { socialImage } from "./social-metadata";
+import { PageTransition } from "./page-transition";
+import { FloatingWhatsApp } from "./floating-whatsapp";
 import { OpeningReveal } from "./opening-reveal";
 import "./globals.css";
 
@@ -29,19 +33,20 @@ export const metadata: Metadata = {
     siteName: "Terra Mosaica",
     title,
     description,
+    images: [socialImage],
   },
   twitter: {
     card: "summary_large_image",
     title,
     description,
-    images: [{ url: "/opengraph-image.png", width: 1200, height: 630, alt: "Terra Mosaica — l’art du zellige marocain, trois siècles et six générations de savoir-faire." }],
+    images: [socialImage],
   },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="fr">
-      <body><LanguageProvider><SmoothScroll /><OpeningReveal>{children}</OpeningReveal></LanguageProvider></body>
+      <body><LanguageProvider><SmoothScroll /><OpeningReveal><PageTransition><SiteHeader />{children}</PageTransition><FloatingWhatsApp /></OpeningReveal></LanguageProvider></body>
     </html>
   );
 }

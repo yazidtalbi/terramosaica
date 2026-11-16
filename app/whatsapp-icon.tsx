@@ -1,0 +1,3 @@
+export function WhatsAppIcon({ size = 23 }: { size?: number }) {
+  return (<svg width={size} height={size} aria-hidden="true" viewBox="0 0 32 32" fill="none"><path d="M27.5 15.5a11.5 11.5 0 0 1-17 10.1L4 27.5l1.9-6.3A11.5 11.5 0 1 1 27.5 15.5Z" stroke="currentColor" strokeWidth="2" /><path d="M11.1 9.5c-.4 0-1.1.2-1.5.8-.5.6-1 1.4-1 2.6 0 1.3.9 3.1 2.8 5.2 2.3 2.5 5.3 4 7.2 4.1 1.2.1 2.7-.8 3-1.8l.3-1.4c0-.2-.2-.4-.5-.6l-2.8-1.3c-.3-.1-.5-.1-.7.2l-1.1 1.4c-.2.2-.4.3-.7.1-1.5-.6-3.3-2.1-4.1-3.5-.2-.3-.1-.5.1-.7l.9-1.2c.2-.3.3-.5.1-.8l-1.2-2.8c-.1-.3-.3-.4-.6-.4h-.2Z" fill="currentColor" /></svg>);
+}

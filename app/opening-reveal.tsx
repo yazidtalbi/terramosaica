@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import Image from "next/image";
 import creamTile from "./public/reveal/Image ChatGPT 11 nov. 2026, 09_53_42-1.png";
 import secondTile from "./public/reveal/Image ChatGPT 11 nov. 2026, 09_53_43-2.png";
@@ -8,6 +8,8 @@ import thirdTile from "./public/reveal/Image ChatGPT 11 nov. 2026, 09_53_43-3.pn
 import fourthTile from "./public/reveal/Image ChatGPT 11 nov. 2026, 09_53_44-4.png";
 
 const tiles = [creamTile, secondTile, thirdTile, fourthTile];
+const introSessionKey = "terra-mosaic-intro-seen";
+
 type Phase = "waiting" | "tiles" | "revealing" | "complete";
 
 export function OpeningReveal({ children }: { children: ReactNode }) {
@@ -15,8 +17,14 @@ export function OpeningReveal({ children }: { children: ReactNode }) {
   const [mounted, setMounted] = useState(false);
   const sceneRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     setMounted(true);
+    try {
+      if (sessionStorage.getItem(introSessionKey)) {
+        setPhase("complete");
+        return;
+      }
+    } catch { /* Client navigation still preserves the mounted intro state. */ }
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
     const timers: ReturnType<typeof setTimeout>[] = [];
     const previousOverflow = document.documentElement.style.overflow;
@@ -29,6 +37,7 @@ export function OpeningReveal({ children }: { children: ReactNode }) {
     const finish = () => {
       if (disposed || finished) return;
       finished = true;
+      try { sessionStorage.setItem(introSessionKey, "true"); } catch { /* Storage is optional. */ }
       timers.forEach(clearTimeout);
       if (locked) document.documentElement.style.overflow = previousOverflow;
       setPhase("complete");

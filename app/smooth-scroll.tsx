@@ -1,10 +1,12 @@
 "use client";
 
 import { useEffect } from "react";
+import { usePathname } from "next/navigation";
 import Lenis from "lenis";
 import "lenis/dist/lenis.css";
 
 export function SmoothScroll() {
+  const pathname = usePathname();
   useEffect(() => {
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
     let lenis: Lenis | undefined;
@@ -68,8 +70,12 @@ export function SmoothScroll() {
       stopParallax = preference.matches ? () => {} : startParallax();
     };
     update();
+    const pause = () => lenis?.stop();
+    const resume = () => { lenis?.resize(); lenis?.start(); };
+    window.addEventListener("page-navigation-start", pause);
+    window.addEventListener("page-navigation-end", resume);
     preference.addEventListener("change", update);
-    return () => { preference.removeEventListener("change", update); lenis?.destroy(); stopParallax(); };
-  }, []);
+    return () => { window.removeEventListener("page-navigation-start", pause); window.removeEventListener("page-navigation-end", resume); preference.removeEventListener("change", update); lenis?.destroy(); stopParallax(); };
+  }, [pathname]);
   return null;
 }

@@ -1,6 +1,8 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
+import { usePathname } from "next/navigation";
+import { pageCopy } from "./page-metadata";
 import { translate, type Language } from "./translations";
 
 const LanguageContext = createContext({
@@ -10,6 +12,7 @@ const LanguageContext = createContext({
 });
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
+  const pathname = usePathname();
   const [language, updateLanguage] = useState<Language>("fr");
 
   useEffect(() => {
@@ -22,7 +25,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     restoreLanguage();
     window.addEventListener("popstate", restoreLanguage);
     return () => window.removeEventListener("popstate", restoreLanguage);
-  }, []);
+  }, [pathname]);
 
   const setLanguage = useCallback((next: Language) => {
     updateLanguage(next);
@@ -33,13 +36,25 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
-    document.documentElement.lang = language;
-    document.title = language === "en" ? "Terra Mosaica | The art of Moroccan zellige" : "Terra Mosaica | L’art du zellige marocain";
-    document.querySelector('meta[name="description"]')?.setAttribute("content", language === "en"
-      ? "Handcrafted Moroccan zellige, six generations of expertise. Discover our collections, custom colours and support from quarry to installation."
-      : "Zellige marocain façonné à la main, six générations de savoir-faire. Collections, couleurs sur mesure et accompagnement de la carrière à la pose.");
+    const copy = (pageCopy[pathname as keyof typeof pageCopy] || pageCopy["/"])[language];
+    const sync = () => {
+      document.documentElement.lang = language;
+      document.title = copy.title;
+      document.querySelector('meta[name="description"]')?.setAttribute("content", copy.description);
+      for (const selector of ['meta[property="og:title"]', 'meta[name="twitter:title"]']) {
+        document.querySelector(selector)?.setAttribute("content", copy.title);
+      }
+      for (const selector of ['meta[property="og:description"]', 'meta[name="twitter:description"]']) {
+        document.querySelector(selector)?.setAttribute("content", copy.description);
+      }
+      document.querySelector('meta[property="og:locale"]')?.setAttribute("content", language === "en" ? "en_GB" : "fr_MA");
+    };
+    sync();
+    // Next commits route metadata during navigation; apply the selected UI language afterwards.
+    const frame = requestAnimationFrame(sync);
     window.dispatchEvent(new Event("resize"));
-  }, [language]);
+    return () => cancelAnimationFrame(frame);
+  }, [language, pathname]);
 
   const t = useCallback((text: string) => translate(text, language), [language]);
   return <LanguageContext.Provider value={{ language, setLanguage, t }}>{children}</LanguageContext.Provider>;
