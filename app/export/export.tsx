@@ -5,7 +5,7 @@ import { PageLink } from "../page-transition";
 import Image from "next/image";
 import topTile from "../public/reveal/image 16.png";
 import bottomTile from "../public/reveal/image 28.png";
-import exportPhoto from "../public/footer/Capture d’écran 2026-11-10 à 15.34.48.png";
+import exportPhoto from "../public/footer/tile-detail-153448.png";
 import { ArrowDown } from "react-feather";
 import { useLanguage } from "../language";
 import { ContactSection } from "../contact-section";

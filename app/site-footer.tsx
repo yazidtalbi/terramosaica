@@ -6,11 +6,11 @@ import { Facebook, Instagram, Mail, ArrowUpRight } from "react-feather";
 import { instagramUrl } from "./contact-details";
 import { useLanguage } from "./language";
 import brandLogo from "./public/logo.png";
-import footerPhoto0 from "./public/footer/Capture d’écran 2026-11-10 à 15.34.16.png";
-import footerPhoto1 from "./public/footer/Capture d’écran 2026-11-10 à 15.34.29.png";
-import footerPhoto2 from "./public/footer/Capture d’écran 2026-11-10 à 15.34.38.png";
-import footerPhoto3 from "./public/footer/Capture d’écran 2026-11-10 à 15.34.48.png";
-import footerPhoto4 from "./public/footer/Capture d’écran 2026-11-10 à 15.35.04.png";
+import footerPhoto0 from "./public/footer/tile-detail-153416.png";
+import footerPhoto1 from "./public/footer/tile-detail-153429.png";
+import footerPhoto2 from "./public/footer/tile-detail-153438.png";
+import footerPhoto3 from "./public/footer/tile-detail-153448.png";
+import footerPhoto4 from "./public/footer/tile-detail-153504.png";
 const footerImages = [footerPhoto0, footerPhoto1, footerPhoto2, footerPhoto3, footerPhoto4];
 export function SiteFooter() {
 const { t } = useLanguage();
