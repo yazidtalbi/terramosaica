@@ -1,6 +1,6 @@
 # Terra Mosaica
 
-A responsive, light Next.js landing page inspired by the supplied reference. Built with the App Router, TypeScript, and Lenis smooth scrolling. Collections use the four product photos from `app/public`. Other image locations use neutral grey placeholders. The hero source is `app/public/hero.mp4`, served through a symbolic link at `public/hero.mp4`.
+A responsive, light Next.js landing page inspired by the supplied reference. Built with the App Router, TypeScript, and Lenis smooth scrolling. Collections use the four product photos from `app/public`. Other image locations use neutral grey placeholders. The hero video is stored at `public/hero.mp4` and served at `/hero.mp4`.
 
 ## Development
 
